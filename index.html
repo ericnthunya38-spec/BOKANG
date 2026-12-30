@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#06040f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Happy Birthday, Bokang ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Persistent ambient starfield & floating hearts canvas (active from Scene 3 onward) -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <div id="floating-hearts-layer" aria-hidden="true"></div>
+
+  <!-- Background audio: plays Coldplay "Magic" from assets/audio/magic.mp3 (or magic.mp3) -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- Discreet ambient sound toggle (appears after envelope tap) -->
+  <button id="sound-toggle" class="sound-toggle hidden" type="button" aria-label="Toggle background music" aria-pressed="true">
+    <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+      <line x1="3" y1="3" x2="21" y2="21"></line>
+    </svg>
+  </button>
+
+  <!-- SCENE 1: INTERACTIVE DIGITAL ENVELOPE -->
+  <section id="scene-envelope" class="scene active" aria-label="Birthday Gift Envelope for Bokang">
+    <div class="envelope-aura" aria-hidden="true"></div>
+    <div class="envelope-sparkles" aria-hidden="true"></div>
+
+    <div class="envelope-stage">
+      <button id="envelope-trigger" class="envelope-wrapper" type="button" aria-label="Tap to open Bokang's birthday envelope">
+        <div class="envelope-back"></div>
+
+        <!-- Inner glowing card that peeks up on open -->
+        <div class="envelope-letter-peek">
+          <div class="peek-heart">♥</div>
+          <span class="peek-label">For You</span>
+        </div>
+
+        <!-- Envelope pocket body -->
+        <div class="envelope-pocket">
+          <div class="envelope-flap-left"></div>
+          <div class="envelope-flap-right"></div>
+          <div class="envelope-flap-bottom"></div>
+          <div class="envelope-front-gloss"></div>
+
+          <!-- Nameplate & subtle heart accents -->
+          <div class="envelope-recipient">
+            <span class="recipient-eyebrow">FOR</span>
+            <span class="recipient-name">BOKANG</span>
+          </div>
+
+          <div class="envelope-corner-hearts" aria-hidden="true">
+            <span class="tiny-heart h-tl">♥</span>
+            <span class="tiny-heart h-tr">♥</span>
+            <span class="tiny-heart h-bl">♥</span>
+            <span class="tiny-heart h-br">♥</span>
+          </div>
+        </div>
+
+        <!-- Top folding flap -->
+        <div class="envelope-flap-top"></div>
+
+        <!-- Glowing wax heart seal -->
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="54" height="54">
+            <defs>
+              <radialGradient id="sealGrad" cx="38%" cy="32%" r="70%">
+                <stop offset="0%" stop-color="#ff85b3" />
+                <stop offset="55%" stop-color="#e11d64" />
+                <stop offset="100%" stop-color="#881337" />
+              </radialGradient>
+            </defs>
+            <circle cx="32" cy="32" r="27" fill="url(#sealGrad)" stroke="rgba(255,220,235,0.55)" stroke-width="1.5" />
+            <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(255,225,240,0.35)" stroke-width="1" />
+            <path d="M32 44.5 C32 44.5 18 35.6 18 26.2 C18 21.8 21.4 18.5 25.5 18.5 C28.2 18.5 30.6 20 32 22.1 C33.4 20 35.8 18.5 38.5 18.5 C42.6 18.5 46 21.8 46 26.2 C46 35.6 32 44.5 32 44.5 Z" fill="#fff1f6" />
+          </svg>
+        </div>
+      </button>
+
+      <p class="envelope-greeting">Hey Bokang, there’s a special birthday gift for you</p>
+      <p class="tap-hint">TAP THE ENVELOPE TO OPEN</p>
+    </div>
+  </section>
+
+  <!-- SCENE 2: PURPLE MATRIX RAIN & PARTICLE COUNTDOWN / INTRO -->
+  <section id="scene-matrix" class="scene" aria-label="Birthday Countdown and Introduction">
+    <canvas id="matrix-rain-canvas" aria-hidden="true"></canvas>
+    <canvas id="particle-text-canvas" aria-label="Happy 16th Birthday Bokang"></canvas>
+  </section>
+
+  <!-- SCENE 3: STARRY NIGHT MOCHI CAT DANCE + HEART-HANDS BOOK COVER -->
+  <section id="scene-intro-card" class="scene" aria-label="Starry Night Greeting">
+    <!-- Cute Mochi cat tippy-tapping and holding a glowing pink heart -->
+    <div id="chibi-cat" class="chibi-cat hidden" aria-hidden="true">
+      <svg viewBox="0 0 140 145" width="136" height="140">
+        <g class="cat-body-group">
+          <!-- Soft shadow/glow -->
+          <ellipse cx="70" cy="126" rx="30" ry="6" fill="rgba(255,150,200,0.22)" />
+          <!-- Left & right tippy-tap legs (animated alternately) -->
+          <g class="cat-leg-left">
+            <rect x="47" y="99" width="15" height="22" rx="7.5" fill="#ffffff" />
+          </g>
+          <g class="cat-leg-right">
+            <rect x="78" y="99" width="15" height="22" rx="7.5" fill="#ffffff" />
+          </g>
+          <!-- Chubby torso -->
+          <path d="M43 74 C38 92 41 110 55 112 L85 112 C99 110 102 92 97 74 Z" fill="#ffffff" />
+          <!-- Cute wide-tilted floppy ears -->
+          <path d="M36 44 C26 30 30 19 46 29 Z" fill="#ffffff" />
+          <path d="M104 44 C114 30 110 19 94 29 Z" fill="#ffffff" />
+          <path d="M36 40 C31 32 33 25 43 31 Z" fill="#fbcfe8" opacity="0.65" />
+          <path d="M104 40 C109 32 107 25 97 31 Z" fill="#fbcfe8" opacity="0.65" />
+          <!-- Round chubby Mochi head -->
+          <ellipse cx="70" cy="51" rx="39" ry="30" fill="#ffffff" />
+          <!-- Tiny dark eyes & soft blush -->
+          <circle cx="53" cy="50" r="3.4" fill="#1e1b2e" />
+          <circle cx="52" cy="48.8" r="1.1" fill="#ffffff" />
+          <circle cx="87" cy="50" r="3.4" fill="#1e1b2e" />
+          <circle cx="86" cy="48.8" r="1.1" fill="#ffffff" />
+          <ellipse cx="44" cy="57" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.58" />
+          <ellipse cx="96" cy="57" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.58" />
+          <!-- Tiny pink nose & w-mouth -->
+          <ellipse cx="70" cy="54" rx="2.5" ry="1.8" fill="#fb7185" />
+          <path d="M65 57.5 Q67.5 60 70 57.5 Q72.5 60 75 57.5" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" />
+          <!-- Pink heart held between paws -->
+          <g class="cat-held-heart">
+            <path d="M70 86 C70 86 55 76.5 55 68 C55 63.5 58.6 60.2 63 60.2 C66 60.2 68.4 61.9 70 64.4 C71.6 61.9 74 60.2 77 60.2 C81.4 60.2 85 63.5 85 68 C85 76.5 70 86 70 86 Z" fill="#fb7185" />
+          </g>
+          <!-- Paws hugging the heart -->
+          <ellipse cx="55" cy="79" rx="7.5" ry="6" transform="rotate(-18 55 79)" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" class="cat-paw-left" />
+          <ellipse cx="85" cy="79" rx="7.5" ry="6" transform="rotate(18 85 79)" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" class="cat-paw-right" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Clean closed white book cover with two hands cradling a pink heart (matching reference) -->
+    <button id="heart-cover-card" class="heart-cover-card hidden" type="button" aria-label="Tap to open memory card">
+      <div class="cover-card-inner">
+        <div class="cover-card-shimmer"></div>
+        <div class="cover-card-spacer"></div>
+        <svg class="cover-hands-svg" viewBox="0 0 220 175" width="215" height="170" aria-hidden="true">
+          <!-- Floating glowing heart between hands -->
+          <g class="cover-floating-heart">
+            <path d="M110 82 C110 82 76 59 76 37 C76 25 85 16 96 16 C103 16 107.5 20 110 25 C112.5 20 117 16 124 16 C135 16 144 25 144 37 C144 59 110 82 110 82 Z" fill="#fb7185" />
+            <path d="M92 27 C88 29 86 33 86 38" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+          <!-- Left hand -->
+          <path d="M18 175 L32 109 C34 99 42 93 50 96 L55 81 C57 75 64 75 66 81 L67 90 C71 82 79 83 80 91 L81 99 C86 93 94 96 93 104 L88 132 L106 141 C110 143 110 149 104 151 L74 161 L70 175 Z" fill="#fffafd" stroke="#94a3b8" stroke-width="2.2" stroke-linejoin="round" />
+          <!-- Right hand -->
+          <path d="M202 175 L188 109 C186 99 178 93 170 96 L165 81 C163 75 156 75 154 81 L153 90 C149 82 141 83 140 91 L139 99 C134 93 126 96 127 104 L132 132 L114 141 C110 143 110 149 116 151 L146 161 L150 175 Z" fill="#fffafd" stroke="#94a3b8" stroke-width="2.2" stroke-linejoin="round" />
+        </svg>
+        <span class="cover-tap-label">TAP TO OPEN</span>
+      </div>
+    </button>
+  </section>
+
+  <!-- SCENE 4: STARRY-NIGHT OPEN MEMORY BOOK (MESSAGE + CURATED PHOTO SPREADS) -->
+  <section id="scene-book" class="scene" aria-label="Memories of Bokang">
+    <div class="book-stage">
+      <div id="book-perspective" class="book-perspective">
+        <div id="book-spread" class="book-spread">
+          <!-- Top white rounded message card -->
+          <div class="message-card">
+            <span class="card-corner-hearts" aria-hidden="true">
+              <svg viewBox="0 0 28 24" width="22" height="19">
+                <path d="M10 18 C10 18 2 12.5 2 7.2 C2 4.3 4.2 2.2 6.8 2.2 C8.4 2.2 9.5 3.1 10 4.3 C10.5 3.1 11.6 2.2 13.2 2.2 C15.8 2.2 18 4.3 18 7.2 C18 12.5 10 18 10 18 Z" fill="#ec4899" opacity="0.9" />
+                <path d="M21 21 C21 21 15.5 17.2 15.5 13.4 C15.5 11.4 17 10 18.8 10 C19.9 10 20.7 10.6 21 11.5 C21.3 10.6 22.1 10 23.2 10 C25 10 26.5 11.4 26.5 13.4 C26.5 17.2 21 21 21 21 Z" fill="#f472b6" opacity="0.85" />
+              </svg>
+            </span>
+            <p id="spread-message-text" class="message-card-text"></p>
+          </div>
+
+          <!-- Connected framed photo spread -->
+          <div id="photo-spread-frame" class="photo-spread-frame">
+            <!-- Dynamically populated with 2-photo or 3-photo balanced layout -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean page controls & progress dots -->
+      <div class="book-controls">
+        <button id="book-prev-btn" class="book-nav-btn" type="button" aria-label="Previous memory page">
+          ← Back
+        </button>
+        <div id="book-dots" class="book-dots" aria-label="Spread progress"></div>
+        <button id="book-next-btn" class="book-nav-btn primary" type="button" aria-label="Next memory page">
+          Next →
+        </button>
+      </div>
+      <p class="book-swipe-hint">Tap a photo to zoom, or swipe to turn pages</p>
+    </div>
+  </section>
+
+  <!-- SCENE 5: THE PERSONAL BIRTHDAY LETTER -->
+  <section id="scene-letter" class="scene" aria-label="Personal Birthday Letter for Bokang">
+    <div class="letter-container">
+      <article class="letter-paper">
+        <header class="letter-header">
+          <div class="letter-seal-badge" aria-hidden="true">♥</div>
+          <p class="letter-kicker">A Letter For You</p>
+          <h2 class="letter-title">Dear Bokang</h2>
+        </header>
+
+        <div id="letter-body" class="letter-body">
+          <p class="letter-para">Heyy 😹 Happy birthday to you 🥹</p>
+          <p class="letter-para">I don't even know what to say because there's just a lot to say. 🙂 I hope you enjoy your day. It's not even about doing something, just growing up and changing some things about you. You're just so grown up now 😔 I remember back then when you were still the cute lil babyy 🥹</p>
+          <p class="letter-para">I don't know, but I'm just so happy because here I am wishing you another happy birthday ❤️ I wish nothing but the best for you, you deserve everything the world can offer. 🥺 Time moves really quick, honestly. I can't believe you were 14 just a few days back, and here you are now turning 16 🙂 It just feels like my birthday, I just feel so happy writing this. 🙂</p>
+          <p class="letter-para">I've thought about you a lot lately, and I realized that even though things didn't work out, you'll always be part of me. The memories we made, the laughter, the tears, they all shaped who I am today, and I'm honestly so grateful.</p>
+          <p class="letter-para">My prayers for your happiness never left. I hope you find a love that understands you better, and a happiness that stays. I will never stop wishing you well.</p>
+          <p class="letter-para">I almost forgot to thank you 😹 You really did help me out without realizing 😔 I'll never forget you 😔 Thank you, thank you, thank you 🥺</p>
+          <p class="letter-para letter-para-emphasis">I'm sorry, but I love you so so much 😔🫂</p>
+          <p class="letter-para">Enjoy your birthday ❤️ Today is all about you, Bububear 🙂 Please enjoy your day, don't worry about anything, just enjoy your birthday and make the most of it 🫂 mbaaaaa.</p>
+        </div>
+
+        <footer class="letter-footer">
+          <button id="to-finale-btn" class="glow-cta-btn" type="button">
+            <span>See Your Surprise</span>
+            <span class="btn-heart" aria-hidden="true">♥</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- SCENE 6: HEART-SHAPED PHOTO COLLAGE & FINALE -->
+  <section id="scene-finale" class="scene" aria-label="Birthday Heart Finale">
+    <div class="finale-layout">
+      <div id="heart-collage-stage" class="heart-collage-stage" aria-label="Heart shaped collage of Bokang's photos">
+        <!-- Photo tiles injected & animated into heart formation by JS -->
+      </div>
+
+      <div id="finale-messages" class="finale-messages">
+        <h1 class="finale-headline">HAPPY BIRTHDAY, BOKANG ❤️</h1>
+        <p class="finale-subtext">
+          Some people will always have a special place in our memories. Today, I hope life gives you every reason to smile.
+        </p>
+        <div class="finale-actions">
+          <button id="revisit-letter-btn" class="subtle-link-btn" type="button">Read Letter Again</button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button id="replay-all-btn" class="subtle-link-btn" type="button">Replay Gift</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLEAN PHOTO LIGHTBOX FOR TOUCH ZOOM -->
+  <div id="photo-lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">✕</button>
+    <img id="lightbox-img" src="" alt="Photograph of Bokang" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
